@@ -30,3 +30,24 @@ test('funded practice keeps running without an evaluation reset',()=>{
   assert.equal(funded.balance,55000);
   assert.equal(funded.phase,1);
 });
+
+import {verifiedPrograms} from '../lib/verified-programs.ts';
+import {replayEvaluation} from '../lib/verified-replay.ts';
+
+test('four profitable days leave different blocks in the verified replay',()=>{
+  const days=Array.from({length:4},()=>({close:1000,low:0}));
+  const ftmo=replayEvaluation(verifiedPrograms[0],50000,1,days);
+  const fundedNext=replayEvaluation(verifiedPrograms[1],50000,1,days);
+  assert.equal(ftmo.remainingProfit,1000);
+  assert.equal(ftmo.remainingDays,0);
+  assert.equal(fundedNext.remainingProfit,0);
+  assert.equal(fundedNext.remainingDays,1);
+  assert.equal(replayEvaluation(verifiedPrograms[1],50000,1,[...days,{close:0,low:0}]).goalsMet,true);
+});
+test('verified replay detects intraday breach despite recovery and distinguishes cumulative loss',()=>{
+  const ftmo=verifiedPrograms[0];
+  assert.deepEqual(replayEvaluation(ftmo,50000,1,[{close:500,low:-3000}]).breach,{day:1,daily:true,overall:false});
+  const days=[-1500,-1500,-1500,-1000].map(close=>({close,low:close}));
+  assert.deepEqual(replayEvaluation(ftmo,50000,1,days).breach,{day:4,daily:false,overall:true});
+  assert.equal(replayEvaluation(ftmo,50000,1,[{close:0,low:-2500}]).breach,null);
+});

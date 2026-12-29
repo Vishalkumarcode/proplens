@@ -62,7 +62,7 @@ Adjust the npm binary path if needed. Enable and start the service via systemctl
 
 ## Free public beta on GitHub Pages
 
-The public beta has no account, signup, server, or database dependency. It includes the sourced FTMO and FundedNext evaluation comparisons and separate fictional practice tools. It is intended as a free educational site. GitHub Pages has usage limits for sites primarily directed at commercial transactions or commercial SaaS.
+The public beta has no account, signup, server, or database dependency. It includes the sourced FTMO and FundedNext evaluation comparisons and a playable rule exercise. The exercise checks the modeled objectives for a single selected phase. It excludes trade-level restrictions such as FundedNext Quick Strike and does not predict acceptance, payout or country eligibility. It is intended as a free educational site. GitHub Pages has usage limits for sites primarily directed at commercial transactions or commercial SaaS.
 
 Publish this directory as the root of a public repository under your GitHub profile, with `main` as the default branch. In the repository, open **Settings → Pages**, choose **GitHub Actions** as the source, and run **Publish public beta** from the **Actions** tab. The workflow builds and deploys the site using the repository base path automatically. The deployment job shows your free GitHub Pages URL. No custom domain or billing setup is needed for this public repository workflow.
 
@@ -73,3 +73,4 @@ Data updates are reviewed snapshots, with source links and dates in `lib/verifie
 - [GitHub Pages deployment sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 - [GitHub Pages usage limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
 - [Cloudflare Pages static Next.js hosting](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/)
+
