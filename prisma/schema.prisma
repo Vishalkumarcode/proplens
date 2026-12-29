@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+enum Role {
+  USER
+  ADMIN
+}
+model User {
+  id String @id @default(cuid())
+  email String @unique @db.VarChar(254)
+  password String
+  role Role @default(USER)
+  created DateTime @default(now())
+  sessions Session[]
+  items SavedItem[]
+  reviews Review[]
+}
+model Session {
+  token String @id @db.Char(64)
+  userId String
+  expires DateTime
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([expires])
+  @@index([userId])
+}
+model SavedItem {
+  id String @id @default(cuid())
+  userId String
+  kind String @db.VarChar(20)
+  label String @db.VarChar(160)
+  data Json
+  created DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, kind, created])
+}
+model LoginAttempt {
+  key String @id @db.Char(64)
+  count Int @default(1)
+  expires DateTime
+  @@index([expires])
+}
+
+model Review {
+  id String @id @default(cuid())
+  authorId String
+  firmId String @db.VarChar(80)
+  rating Int
+  body String @db.VarChar(1200)
+  approved Boolean @default(false)
+  created DateTime @default(now())
+  author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  @@unique([authorId, firmId])
+  @@index([approved, created])
+}
